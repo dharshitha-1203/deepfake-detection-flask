@@ -25,5 +25,8 @@ Open http://localhost:5000/ and upload an image.
 ## Note
 "Reconstruction" here means retrieving a stored original photo of the recognised person. It does not generate a new image.
 
+## Acknowledgements
+The face-recognition pipeline (embedding extraction, SVM training, recognition scripts) is adapted from [aakashjhawar/face-recognition-using-opencv](https://github.com/aakashjhawar/face-recognition-using-opencv) (MIT license).
+
 ## Publication
 B. Srinuvasu Kumar, A. Dharshitha, G. Charan Sai, B. Vasu Vamsi Krishna, Ch. Karthik Eshwar, "Deepfake Detection and Reconstruction of the Original Image", Journal of Advanced Zoology, Vol. 45, Issue S2, 2024.
