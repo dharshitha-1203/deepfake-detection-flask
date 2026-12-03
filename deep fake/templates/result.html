@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h1, h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 10px; /* Adjusted gap */
+        }
+        .image-container div {
+            margin: 0 2px; /* Adjusted margin */
+        }
+        .image-container img {
+            max-width: 48%;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .text {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Image Result</h1>
+        <div class="image-container">
+            <div>
+                <h2>Uploaded Image: {{ classification_label }}</h2>
+                <img id="uploadedImage" src="data:image/jpeg;base64,{{ img_str }}" alt="Uploaded Image">
+            </div>
+            {% if reconstructed_img_str %}
+            <div>
+                <h2>Matched Image</h2>
+                <img src="data:image/jpeg;base64,{{ reconstructed_img_str }}" alt="Reconstructed Image">
+            </div>
+            {% endif %}
+        </div>
+        <div class="text">
+            {% if classification_label == 'Real' %}
+            <p style="font-size: 24px; font-weight: bold;">The uploaded image is classified as real.</p>
+            {% else %}
+            <p style="font-size: 24px; font-weight: bold;">The uploaded image is classified as fake.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('beforeunload', function() {
+            document.getElementById('uploadedImage').src = ''; // Clear the uploaded image
+        });
+    </script>
+</body>
+</html>
